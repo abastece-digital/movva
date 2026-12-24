@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desafio Movva</title>
+<meta name="claude:search" content="Protótipo do app Movva, de treino com contagem de repetições pela câmera. A pessoa recebe um convite de desafio, faz agachamentos, rosca ou desenvolvimento em 60 segundos, vê o placar, salva vídeo e imagem e convida até três amigos. Visual claro de app de celular, com fotos de treino, verde da marca e detalhes em lima.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#0d1f18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Movva"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png"><link rel="manifest" href="app.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f6f3;--card:#fff;--ink:#10271e;--mu:#5b6f64;--li:#e2eae4;--v:#028765;--soft:#e3f0e8;--lima:#d4f269;--r:26px;--so:0 1px 2px #10271e0a,0 14px 34px #10271e0f;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}h1{font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.08}h2{font-size:21px;font-weight:750;letter-spacing:-.03em;line-height:1.2}h3{font-size:16.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.mu{color:var(--mu)}.p{font-size:14px;line-height:1.45}
+svg.i{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+button{font:700 16.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:18px;background:var(--v);color:#fff;width:100%;transition:transform .15s,background .15s}
+.b:hover{background:#027356}.b:active{transform:scale(.98)}.b.e{background:var(--ink)}.b.e:hover{background:#1b3a2f}.b.c{background:var(--soft);color:#046a50}.b.c:hover{background:#d5e7dc}.b.l{background:var(--lima);color:var(--ink)}.b.l:hover{background:#c8e85a}
+.lk{color:#046a50;min-height:44px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #10271e;outline-offset:3px}button:disabled{opacity:.55}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--so);padding:22px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:750;background:var(--soft);color:#046a50;flex:none}
+.ln{display:flex;align-items:center;gap:14px}.ln>.x{flex:1}.sp{justify-content:space-between}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol><symbol id="trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <line x1="22" x2="16" y1="9" y2="15" /> <line x1="16" x2="22" y1="9" y2="15" /></symbol><symbol id="biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" /> <path d="M15 14a5 5 0 0 0-7.584 2" /> <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" /></symbol><symbol id="arrow-up-from-line" viewBox="0 0 24 24"><path d="m18 9-6-6-6 6" /> <path d="M12 3v14" /> <path d="M5 21h14" /></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /></symbol><symbol id="shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol><symbol id="image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol></svg>
+
+<style>
+#abre{position:fixed;inset:0;z-index:30;background:#0d1f18;display:grid;place-items:center;transition:opacity .35s,visibility .35s}#abre.foi{opacity:0;visibility:hidden}#abre img{width:190px;height:auto}
+.cp{font:600 17px Inter,system-ui,sans-serif;width:100%;min-height:56px;border:1px solid var(--li);border-radius:18px;padding:0 18px;background:#fff;color:var(--ink);margin-top:8px}
+.fo2 label{font-weight:700;display:block}.er{background:#fde9e3;color:#8a2a12;border-radius:16px;padding:13px 16px;font-size:15px}
+.ck{display:flex!important;gap:12px;align-items:flex-start;font-weight:500!important;font-size:15px;line-height:1.45}.ck input{width:24px;height:24px;accent-color:var(--v);flex:none;margin:0}.ck a{color:#046a50}
+#porta,#login{position:relative;min-height:100%;display:flex;flex-direction:column;background:#0d1f18 url(img/foto-equipe.jpg) 50% 0/auto 62% no-repeat;color:#fff}
+#porta::before,#login::before{content:"";position:absolute;inset:0;background:linear-gradient(#0d1f1899,#0d1f1800 28%,#0d1f1800 40%,#0d1f18 62%)}
+#porta>*,#login>*{position:relative}.lg2{width:150px;height:auto;margin:calc(22px + var(--st)) 22px 0}
+.fo2{margin-top:auto;background:var(--bg);color:var(--ink);border-radius:32px 32px 0 0;padding:26px 22px calc(18px + var(--sb));display:grid;gap:16px}
+@media(min-width:760px){#porta,#login{background-size:cover;background-position:50% 20%}.fo2{margin:auto 0 max(44px,6vh) max(44px,6vw);width:420px;border-radius:32px;padding:30px}}
+</style>
+<div id="abre"><img src="img/logo-neg.png" alt="movva.se" width="640" height="113"></div>
+<main id="porta" hidden><img class="lg2" src="img/logo-neg.png" alt="movva.se" width="640" height="113">
+  <form class="fo2" id="fP"><div class="tt"><h1>Só entra quem é desafiado</h1><p class="mu">Recebeu um convite? Abra o link ou digite o código.</p></div><label for="pC">Código do convite<input class="cp" id="pC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" required></label><p class="er" id="mP" role="alert" hidden></p><button class="b" id="bP">Usar convite</button><button class="lk" type="button" id="pE">Já sou membro</button></form></main>
+<main id="login" hidden><img class="lg2" src="img/logo-neg.png" alt="movva.se" width="640" height="113">
+  <form class="fo2" id="fL"><h1>Que bom te ver</h1><label for="lE">E-mail<input class="cp" id="lE" type="email" autocomplete="email" inputmode="email" required></label><label for="lS">Senha<input class="cp" id="lS" type="password" autocomplete="current-password" required></label><p class="er" id="mL" role="alert" hidden></p><button class="b" id="bL">Entrar</button><button class="lk" type="button" id="lV">Voltar</button></form></main>
+
+<style>
+#convite{position:relative;min-height:100%;display:flex;flex-direction:column;background:#0d1f18;color:#fff}
+#cv{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 262px);min-height:380px}
+#convite .lg{position:relative;width:150px;margin:calc(22px + var(--st)) 22px 0;height:auto}
+#convite .fo{position:relative;margin-top:auto;background:var(--card);color:var(--ink);border-radius:32px 32px 0 0;padding:24px 22px calc(18px + var(--sb));display:grid;gap:18px}
+.de{display:flex;gap:12px;align-items:center}
+.nu{display:flex;align-items:flex-end;gap:12px}.nu b{font-size:84px;font-weight:800;letter-spacing:-.07em;line-height:.78}.nu span{font-weight:650;font-size:18px;line-height:1.2;letter-spacing:-.02em}
+@media(min-width:760px){#cv{height:100%}#convite .lg{margin:36px 0 0 max(44px,6vw);width:176px}#convite .fo{margin:auto 0 max(44px,6vh) max(44px,6vw);width:400px;border-radius:32px;padding:30px}}
+</style>
+<main id="convite" hidden>
+  <canvas id="cv" role="img" aria-label="Mulher agachando em um estúdio, com os pontos do corpo marcados pela câmera"></canvas>
+  <img class="lg" src="img/logo-neg.png" alt="movva.se" width="640" height="113">
+  <div class="fo">
+    <div class="de"><span class="av" id="cA">A</span><div><h2><span id="cDe">Alex</span> te desafiou</h2><p class="mu p">Este convite é só seu</p></div></div>
+    <div class="nu"><b id="cN">20</b><span id="cU">agachamentos<br>em 60 segundos</span></div>
+    <button class="b" id="aceitar">Aceitar o desafio</button>
+    <button class="lk" id="membro">Já sou membro</button>
+  </div>
+</main>
+
+<style>
+#app{max-width:1080px;margin:auto;padding:calc(18px + var(--st)) 18px calc(118px + var(--sb))}
+#app header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}#app header img{width:136px;height:auto}
+nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:calc(12px + var(--sb));width:min(calc(100% - 24px),440px);background:#fffffff2;backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 0 0 1px #10271e0d,0 16px 40px #10271e26;display:grid;grid-template-columns:repeat(4,1fr);padding:7px}
+nav button{display:grid;justify-items:center;gap:4px;padding:9px 2px 8px;border-radius:18px;font-size:13px;font-weight:600;color:var(--mu)}nav button[aria-current]{background:var(--ink);color:#fff}nav button[aria-current] svg{color:var(--lima)}
+.aba{display:grid;gap:18px}.tt{display:grid;gap:4px;margin-bottom:4px}
+.hero{position:relative;border-radius:30px;overflow:hidden;background:#b9d1b1 url(img/foto-verde.jpg) 82% 40%/cover;min-height:400px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--so)}
+.hero h2{font-size:28px;font-weight:800;letter-spacing:-.05em;line-height:1.04;max-width:5.7em}.hs{display:grid;gap:18px}.pl>.sp:first-child{padding:0 0 4px}
+.hero .chip{align-self:flex-start;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#ffffffd9;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:650}
+.hero .b{width:auto;align-self:flex-start}
+.sem{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center;margin:18px 0 20px}
+.anel{position:relative;width:132px;height:132px}.anel svg{width:100%;height:100%;rotate:-90deg}.anel circle{fill:none;stroke-width:11;stroke:var(--soft);stroke-linecap:round}.anel circle+circle{stroke:var(--v);transition:stroke-dashoffset .6s}
+.anel div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.anel b{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1}.anel span{font-size:13px;color:var(--mu)}
+.es{display:grid;gap:14px}.es b{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.es span{font-size:14px;color:var(--mu)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;color:var(--mu)}.dias b{display:grid;place-items:center;aspect-ratio:1;max-height:44px;width:100%;margin-top:6px;border-radius:14px;background:var(--bg);font-weight:650;font-size:15px;color:var(--mu)}.dias .f b{background:var(--v);color:#fff}.dias .h b{background:var(--lima);color:var(--ink)}
+.ex{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0;font-weight:400;border-top:1px solid var(--li)}.ex:first-of-type{border:0}
+.ex .ic{width:56px;height:56px;border-radius:18px;background:var(--soft);color:#046a50;display:grid;place-items:center;font-size:19px;flex:none;background-size:cover}.ex .x{flex:1}.ex em{font-style:normal;font-weight:700;font-size:15px}
+.pl .ln{padding:11px 0}.pl .ln+.ln{border-top:1px solid var(--li)}.pl .ps{width:22px;font-weight:750;color:var(--mu)}.pl .eu{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:18px;border:0!important}.pl .eu+.ln{border:0}.pl b.q{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.cg{display:grid;gap:14px}
+.tk{position:relative;border-radius:26px;background:var(--ink);color:#fff;overflow:hidden;display:grid;grid-template-columns:1fr 118px;min-height:168px}
+.tk .t{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;align-items:flex-start}.tk .t img{width:92px;height:auto}.tk .t h3{font-size:18px;line-height:1.22}
+.tk .f{background:url(img/foto-studio.jpg) 90% 40%/auto 128%;border-left:2px dashed #ffffff66}
+.tk .b{min-height:44px;width:auto;font-size:15px;padding:10px 16px;border-radius:14px}
+.tk::before,.tk::after{content:"";position:absolute;right:107px;width:24px;height:24px;border-radius:50%;background:var(--bg)}.tk::before{top:-12px}.tk::after{bottom:-12px}
+.tk.u{background:var(--soft);color:var(--ink);grid-template-columns:1fr;min-height:0}.tk.u::before,.tk.u::after{display:none}
+.nota{font-size:14px;color:var(--mu);text-align:center;padding:0 10px}
+@media(min-width:820px){.hs{grid-template-columns:1.35fr 1fr}.hero h2{font-size:36px;max-width:7em}.hero{background-position:100% 40%}.cg{grid-template-columns:1fr 1fr}}
+</style>
+<main id="app" hidden>
+  <header><img src="img/logo.png" alt="movva.se" width="640" height="113"><button class="av" id="hA" data-aba="perfil" aria-label="Perfil"></button></header>
+  <section class="aba" id="a-inicio">
+    <div class="tt"><h1>Olá, <span data-nome></span></h1><p class="mu" id="iS"></p></div>
+    <div class="card ln" id="inst" hidden><img src="icones/pwa-192.png" alt="" width="52" height="52" style="border-radius:14px"><div class="x"><h3>Movva na sua tela inicial</h3><p class="mu p" id="tI">Abre direto, em tela cheia.</p></div><button class="b" id="bI" style="width:auto;min-height:44px;padding:10px 18px">Instalar</button></div>
+    <div class="hs">
+      <div class="hero"><div><span class="chip" id="iC"></span><h2>Quantos cabem em um minuto?</h2></div><button class="b e" data-ex="agachamento"><svg class="i"><use href="#play"/></svg>Começar</button></div>
+      <div class="card"><h2>Minha semana</h2><div class="sem"><div class="anel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" id="wR" stroke-dasharray="276.5"/></svg><div><b id="wT"></b><span>dias de treino</span></div></div><div class="es"><div><span>Repetições</span><b id="wN"></b></div><div><span>Melhor minuto</span><b id="wM"></b></div></div></div><div class="dias" id="wD"></div></div>
+    </div>
+    <div class="hs"><div class="card pl"><div class="ln sp"><h2>Placar dos amigos</h2><button class="lk" data-aba="placar">Ver tudo</button></div><div id="iP"></div></div>
+    <div class="card"><h2 style="margin-bottom:8px">Treinos com câmera</h2><div class="lex"></div></div></div>
+    <p class="nota" id="nE"></p>
+  </section>
+  <section class="aba" id="a-treinos" hidden><div class="tt"><h1>Treinos</h1><p class="mu">Um minuto cada. A câmera conta por você.</p></div><div class="card"><div class="lex"></div></div><p class="nota">Agachamento é o mais testado. Rosca e desenvolvimento ainda são experimentais.</p></section>
+  <section class="aba" id="a-placar" hidden><div class="tt"><h1>Placar</h1><p class="mu">Melhor minuto de agachamentos</p></div><div class="card pl" id="pP"></div><button class="b" data-ex="agachamento"><svg class="i"><use href="#play"/></svg>Melhorar minha marca</button><p class="nota so-local">Amigos de exemplo, para mostrar a tela em uso.</p></section>
+  <section class="aba" id="a-convites" hidden><div class="tt"><h1>Convites</h1><p class="mu" id="cS"></p></div><div class="cg" id="conv"></div><button class="b c" id="volta" hidden></button><p class="nota so-nuvem" hidden>Cada link vale para uma pessoa. Ela faz o desafio, cria a conta e aparece no seu placar.</p><p class="nota so-local">Neste protótipo, você passa o celular para o amigo. No app, cada convite será um link de WhatsApp, para uma pessoa, válido por 7 dias.</p></section>
+  <section class="aba" id="a-perfil" hidden><div class="tt"><h1>Perfil</h1></div><div class="card ln"><span class="av" id="pA" style="width:64px;height:64px;font-size:24px"></span><div><h2 data-nome></h2><p class="mu p" id="pS"></p></div></div><div class="sg card"><h2 style="margin-bottom:14px" id="lgP">Seu personagem</h2><fieldset class="quem" aria-labelledby="lgP"></fieldset></div><button class="b c so-local" id="reset"><svg class="i"><use href="#rotate-ccw"/></svg>Recomeçar pelo convite</button><div class="so-nuvem" hidden style="display:grid;gap:8px"><button class="b c" id="sair">Sair</button><button class="lk" id="apaga" style="color:#8a2a12">Excluir minha conta</button><p class="er" id="mA" role="alert" hidden></p><p class="nota"><a href="privacidade.html" style="color:#046a50">Termos e privacidade</a></p></div><p class="nota so-local">Isso apaga os treinos guardados neste aparelho.</p></section>
+  <nav aria-label="Principal"></nav>
+</main>
+
+<style>
+.fl{position:relative;max-width:560px;margin:auto;min-height:100%;display:flex;flex-direction:column;gap:22px;padding:0 20px calc(22px + var(--sb))}
+.cap{height:236px;margin:0 -20px;border-radius:0 0 32px 32px;background:url(img/foto-equipe.jpg) 50% 8%/cover;padding:calc(16px + var(--st)) 18px;flex:none}
+.rd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fffffff0;color:var(--ink)}
+.ps li{display:flex;gap:14px;align-items:center;padding:11px 0}.ps{list-style:none;margin:0;padding:0}.ps .ic{width:48px;height:48px;border-radius:16px;background:var(--soft);color:#046a50;display:grid;place-items:center;flex:none}
+fieldset{border:0;margin:0;padding:5px;display:grid;grid-template-columns:1fr 1fr;background:#e4ece6;border-radius:18px}legend{padding:0;font-weight:700;margin-bottom:10px;float:left;width:100%}
+.sg label{display:grid;place-items:center;min-height:48px;border-radius:14px;font-weight:650;font-size:15px;cursor:pointer;color:var(--mu)}.sg label:has(:checked){background:#fff;color:var(--ink);box-shadow:0 2px 8px #10271e1a}.quem label{display:flex!important;justify-content:center;align-items:center;gap:10px;min-height:60px!important}.quem img{border-radius:50%;background:#b9d1b1;object-fit:cover}.sg input{position:absolute;opacity:0;width:1px}
+#aviso{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;font-size:15px}
+</style>
+<main id="prep" class="fl" hidden>
+  <div class="cap"><button class="rd" id="pV" aria-label="Voltar"><svg class="i"><use href="#arrow-left"/></svg></button></div>
+  <div class="tt"><h1 id="eN"></h1><p class="mu" id="eG"></p></div>
+  <ul class="ps"><li><span class="ic"><svg class="i"><use href="#smartphone"/></svg></span><div><h3>Apoie o celular em pé</h3><p class="mu p">Encostado em algo firme, a uns dois metros.</p></div></li><li><span class="ic"><svg class="i"><use href="#rotate-3d"/></svg></span><div><h3 id="eA"></h3><p class="mu p" id="eB"></p></div></li><li><span class="ic"><svg class="i"><use href="#shield-check"/></svg></span><div><h3>A análise fica no aparelho</h3><p class="mu p">Seu vídeo não é enviado. Pare se sentir dor ou tontura.</p></div></li></ul>
+  <div class="sg"><p style="font-weight:700;margin-bottom:10px" id="lgQ">Seu personagem</p><fieldset class="quem" aria-labelledby="lgQ"></fieldset></div>
+  <div class="sg"><p style="font-weight:700;margin-bottom:10px" id="lgM">No vídeo para compartilhar</p><fieldset aria-labelledby="lgM"><label for="mBon"><input type="radio" name="modo" id="mBon" checked>Só o movimento</label><label for="mCam"><input type="radio" name="modo" id="mCam">Minha imagem</label></fieldset></div>
+  <p id="aviso" role="alert" hidden></p>
+  <div style="display:grid;gap:8px;margin-top:auto"><button class="b" id="ligar"><svg class="i"><use href="#camera"/></svg><span>Ligar a câmera</span></button><button class="lk" id="demo">Ver demonstração sem câmera</button></div>
+</main>
+
+<style>
+#treino{position:fixed;inset:0;background:#0d1f18;color:#fff;overflow:hidden;z-index:9}
+#palco{position:absolute;inset:0;width:100%;height:100%}
+#treino .top{position:absolute;inset:0 0 auto;padding:calc(16px + var(--st)) 16px 60px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0d1f18b3,#0d1f1800)}
+#treino .top h2{font-size:18px}
+.vd{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0d1f1899;backdrop-filter:blur(12px)}
+#dica{position:absolute;left:50%;top:calc(82px + var(--st));translate:-50%;background:#fff;color:var(--ink);font-weight:700;border-radius:99px;padding:12px 20px;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px #0005}#dica.ok{background:var(--lima)}
+#pn{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--sb));max-width:560px;margin:auto;background:#0d1f18d9;backdrop-filter:blur(20px);border-radius:32px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px}
+#cont{font-size:118px;font-weight:800;letter-spacing:-.075em;line-height:.84;font-variant-numeric:tabular-nums;transform-origin:0 70%}#cont.p{animation:p .3s}@keyframes p{40%{transform:scale(1.09);color:var(--lima)}}
+#pn .anel{width:96px;height:96px}#pn .anel circle{stroke:#ffffff26;stroke-width:8}#pn .anel circle+circle{stroke:var(--lima);transition:none}#pn .anel b{font-variant-numeric:tabular-nums;font-size:32px}
+#pg{grid-column:1/-1;display:grid;gap:8px;margin-top:10px;font-size:15px;font-weight:600}#pg i{display:block;height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}#pg i::after{content:"";display:block;height:100%;width:var(--q,0%);background:var(--lima);border-radius:9px;transition:width .3s}
+#am{position:absolute;right:18px;top:24%;height:32%;width:12px;border-radius:9px;background:#0d1f1899}#am i{position:absolute;inset:0 0 auto;border-radius:9px;background:#fff}#am.ok i{background:var(--lima)}#am u{position:absolute;right:-5px;width:22px;height:4px;border-radius:4px;background:var(--lima)}
+#juiz{position:absolute;left:50%;top:44%;translate:-50% -50%;text-align:center;font-weight:800;letter-spacing:-.04em;border-radius:32px;padding:18px 30px;width:max-content;max-width:calc(100% - 40px);animation:jz .3s}#juiz.ok{background:var(--lima);color:var(--ink);font-size:34px}#juiz.no{background:#c93a1c;color:#fff}#juiz b{display:block;font-size:clamp(42px,12vw,64px);line-height:1}#juiz.no span{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em;margin-top:8px}@keyframes jz{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.06)}}
+#tres{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:240px;letter-spacing:-.06em;background:#0d1f1866}
+</style>
+<main id="treino" hidden>
+  <canvas id="palco"></canvas>
+  <div id="am" aria-hidden="true"><i></i><u></u></div><div id="tres" hidden></div>
+  <div class="top"><button class="vd" id="parar" aria-label="Terminar"><svg class="i"><use href="#x"/></svg></button><h2 id="tN"></h2><button class="vd" id="som" aria-label="Som" aria-pressed="true"><svg class="i"><use href="#volume-2"/></svg></button></div>
+  <div id="dica" role="status"></div><div id="juiz" hidden></div>
+  <div id="pn"><div id="cont" aria-live="polite">0</div><div class="anel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" id="tR" stroke-dasharray="276.5"/></svg><div><b id="rel">60</b></div></div><div id="pg"><span style="display:flex;justify-content:space-between;gap:12px"><span id="pgT"></span><span id="ruins" style="color:#ff9d85"></span></span><i></i></div></div>
+</main>
+
+<style>
+#fim{padding-top:calc(22px + var(--st))}
+.mid{position:relative;width:min(74%,290px);margin:auto;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px #10271e40}.mid canvas,.mid video{width:100%;height:100%;display:block;object-fit:cover}
+.vs{display:grid;gap:14px}.vs .ln .x{height:12px;border-radius:9px;background:var(--bg);overflow:hidden}.vs .x i{display:block;height:100%;border-radius:9px;background:#a9c6b6}.vs .eu .x i{background:var(--v)}.vs b{font-size:24px;font-weight:800;letter-spacing:-.04em;width:1.6em;text-align:right}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#entra .cap{height:230px;background:url(img/foto-verde.jpg) 92% 30%/cover}
+
+</style>
+<main id="fim" class="fl" hidden>
+  <div class="tt" style="text-align:center"><h1 id="fT"></h1><p class="mu" id="fO"></p></div>
+  <div class="mid" id="mid"><canvas id="cart" width="1080" height="1920" role="img" aria-label="Imagem do resultado"></canvas><video id="vid" playsinline loop muted autoplay hidden></video></div>
+  <div class="card ln" id="ia" style="align-items:flex-start" aria-live="polite" hidden><img src="icones/pwa-192.png" alt="" width="44" height="44" style="border-radius:50%"><div class="x"><h3 id="iaQ"></h3><p id="iaT"></p></div></div>
+  <div class="card vs" id="placar"></div>
+  <div style="display:grid;gap:10px"><button class="b" id="vaga"></button><div class="dois"><button class="b c" id="sV" disabled><svg class="i"><use href="#video"/></svg>Vídeo</button><button class="b c" id="sI"><svg class="i"><use href="#image"/></svg>Imagem</button></div><button class="lk" id="dnv">Fazer de novo</button><p id="sM" class="nota" role="status"></p></div>
+</main>
+<main id="entra" class="fl" hidden>
+  <div class="cap"></div>
+  <form id="fN" class="fo2" style="background:none;padding:0;margin:0;width:auto"><div class="tt"><h1>Sua vaga está liberada</h1><p class="mu">Crie a conta e ganhe três convites para desafiar quem quiser.</p></div><label for="nome">Primeiro nome<input class="cp" id="nome" maxlength="14" autocomplete="given-name" required></label><div class="so-nuvem" hidden style="display:grid;gap:16px"><label for="email">E-mail<input class="cp" id="email" type="email" autocomplete="email" inputmode="email"></label><label for="senha">Senha, com 8 caracteres ou mais<input class="cp" id="senha" type="password" autocomplete="new-password" minlength="8"></label><label class="ck" for="aceite"><input type="checkbox" id="aceite"><span>Tenho 18 anos ou mais e aceito os <a href="privacidade.html" target="_blank" rel="noopener">termos e a privacidade</a>.</span></label></div><p class="er" id="mN" role="alert" hidden></p><button class="b" id="bN">Entrar no Movva</button></form>
+</main>
+
+<video id="cam" playsinline muted style="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+services:
+  copia:
+    image: alpine/git:latest
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    environment:
+      GIT_TERMINAL_PROMPT: "0"
+    command:
+      - |
+        mkdir -p /dados/www/site
+        [ -f /dados/www/site/index.html ] || echo '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Movva</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1f18;color:#fff;font:700 24px system-ui">Movva em preparo</body>' > /dados/www/site/index.html
+        while true; do
+          if [ -d /dados/repo/.git ]; then
+            git -C /dados/repo fetch -q --depth 1 origin main && git -C /dados/repo reset -q --hard origin/main
+          else
+            git clone -q --depth 1 -b main https://github.com/abastece-digital/movva.git /dados/repo 2>/dev/null
+          fi
+          v=$$(git -C /dados/repo rev-parse HEAD 2>/dev/null)
+          if [ -n "$$v" ] && [ "$$v" != "$$(cat /dados/versao 2>/dev/null)" ] && [ -f /dados/repo/site/index.html ]; then
+            rm -rf /dados/novo && mkdir /dados/novo && cp -r /dados/repo/site /dados/novo/site && rm -rf /dados/velho && mv /dados/www /dados/velho && mv /dados/novo /dados/www && echo "$$v" > /dados/versao && echo "publicado $$v"
+          fi
+          sleep 60
+        done
+    volumes:
+      - dados:/dados
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+  web:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    depends_on: [copia]
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat > /etc/nginx/conf.d/default.conf <<'FIM'
+        server {
+          listen 80;
+          root /dados/www/site;
+          server_tokens off;
+          gzip on;
+          gzip_min_length 1024;
+          gzip_types application/javascript text/javascript text/css application/json application/wasm application/manifest+json;
+          types { }
+          include /etc/nginx/mime.types;
+          add_header X-Content-Type-Options nosniff always;
+          add_header Referrer-Policy strict-origin-when-cross-origin always;
+          add_header X-Frame-Options DENY always;
+          add_header Permissions-Policy "camera=(self), microphone=()" always;
+          add_header X-Robots-Tag "noindex, nofollow" always;
+          add_header Cache-Control "no-cache" always;
+          location ~ /\. { return 404; }
+          location = /app.webmanifest { types { } default_type application/manifest+json; }
+          location / { try_files $$uri $$uri/ =404; }
+        }
+        FIM
+        exec nginx -g 'daemon off;'
+    volumes:
+      - dados:/dados:ro
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.movva.rule=Host(`movva.oizz.app`)
+      - traefik.http.routers.movva.entrypoints=websecure
+      - traefik.http.routers.movva.tls=true
+      - traefik.http.routers.movva.tls.certresolver=letsencrypt
+      - traefik.http.services.movva.loadbalancer.server.port=80
+volumes:
+  dados:
