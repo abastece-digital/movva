@@ -115,7 +115,7 @@ $('apaga').onclick=()=>{const b=$('apaga');if(!b.dataset.ok){b.dataset.ok=1;b.te
 async function usaConvite(c){const v=await nuvem.verConvite(c);if(v.estado!=='livre')throw{erro:v.estado==='usado'?'convite_usado':'convite_invalido'};D={...novo(),quem:D.quem,de:{nome:v.nome,n:v.marca||0,codigo:c.toUpperCase(),uso:null}};guarda();ir('convite')}
 
 /* ---------- preparar ---------- */
-function abre(k){R.ex=k;const e=EXS[k];marca();falasIA(k);$('eN').textContent=e.nome;$('eG').textContent=R.convite?(D.de.n?`Faça mais de ${D.de.n} em 60 segundos e passe ${D.de.nome}.`:'Quantos você faz em 60 segundos?'):`${e.grupo}. Quantos você faz em 60 segundos?`;[$('eA').textContent,$('eB').textContent]=e.guia;$('aviso').hidden=true;ir('prep');treinadora()}
+function abre(k){R.ex=k;const e=EXS[k];marca();voz.prepara(k,D.quem);$('eN').textContent=e.nome;$('eG').textContent=R.convite?(D.de.n?`Faça mais de ${D.de.n} em 60 segundos e passe ${D.de.nome}.`:'Quantos você faz em 60 segundos?'):`${e.grupo}. Quantos você faz em 60 segundos?`;[$('eA').textContent,$('eB').textContent]=e.guia;$('aviso').hidden=true;ir('prep');treinadora()}
 document.querySelectorAll('.quem').forEach((f,k)=>{f.innerHTML=[['mulher','Mulher'],['homem','Homem']].map(([v,n])=>`<label for="q${k}${v}"><input type="radio" name="quem${k}" id="q${k}${v}" value="${v}"><img src="img/rosto-${v}.webp" alt="" width="44" height="44">${n}</label>`).join('');f.onchange=e=>{D.quem=e.target.value;guarda();if(LIGADA&&D.marcas)nuvem.personagem(D.quem).catch(()=>{});marca();treinadora()}});
 const marca=()=>document.querySelectorAll('.quem input').forEach(i=>i.checked=i.value===(D.quem||'mulher'));marca();
 $('pV').onclick=$('fV').onclick=$('nV').onclick=volta;
@@ -123,9 +123,6 @@ $('pV').onclick=$('fV').onclick=$('nV').onclick=volta;
 /* ---------- som ---------- */
 let som=true,ac=null;
 const bip=(f,d=.09)=>{if(!som||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
-const falasP={};
-/* a IA escreve as falas deste desafio enquanto a pessoa se prepara; se demorar, a reserva assume */
-function falasIA(k){voz.prepara(k,null);if(!LIGADA)return;const ch=k+(R.convite?D.de.codigo:'')+alvo();(falasP[ch]??=nuvem.ia({modo:'frases',exercicio:k,convite:D.de.codigo,nome:D.nome||'',rival:R.convite?D.de.nome:'',alvo:alvo(),marca:R.convite?0:melhor(k)}).catch(e=>{console.warn('ia',e.erro);delete falasP[ch];return null})).then(f=>{if(f&&R.ex===k)voz.falas(f)})}
 $('som').onclick=()=>{som=!som;voz.ligada=som;$('som').innerHTML=ic(som?'volume-2':'volume-x');$('som').setAttribute('aria-pressed',som)};
 
 /* ---------- arte para compartilhar ---------- */
@@ -169,7 +166,7 @@ async function iniciar(dm){
     finally{$('ligar').disabled=false;lb.textContent='Ligar a câmera'}}
   R.reps=R.meias=0;R.pose=R.foto=null;R.alt=0;R.video=null;const ex=EXS[R.ex];
   S={demo:dm,st,ex,cont:new Contador(ex),fase:'carrega',t0:0,vt:-1,P:null,menor:999,cheio:$('mCam').checked&&!dm,k:1,alt:0,tempos:[]};
-  $('cont').textContent='0';$('rel').textContent=DUR;$('tR').style.strokeDashoffset=0;$('tN').textContent=dm?'Demonstração':ex.nome;document.querySelector('#am u').style.top=META*100+'%';painel(0);voz.prepara(R.ex,null);falasIA(R.ex);$('ruins').textContent='';dica('Preparando');ir('treino');
+  $('cont').textContent='0';$('rel').textContent=DUR;$('tR').style.strokeDashoffset=0;$('tN').textContent=dm?'Demonstração':ex.nome;document.querySelector('#am u').style.top=META*100+'%';painel(0);voz.prepara(R.ex,D.quem);$('ruins').textContent='';dica('Preparando');ir('treino');
   try{S.lock=await navigator.wakeLock?.request('screen')}catch{}
   const s=S;if(!s)return;
   if(dm){dica('Preparando o personagem');await treinadora();if(S!==s)return}
@@ -200,7 +197,7 @@ function laco(t){
     else if(nv){if(!ok)s.desde=0;dica(!s.P?'Entre na imagem':!ok?s.ex.longe:s.ex.pose)}
   }else if(s.fase==='tres'){
     const n=3-Math.floor((t-s.t0)/800);if(n!==s.n&&n>0){s.n=n;$('tres').hidden=false;$('tres').textContent=n;bip(520,.12)}
-    if(n<=0){$('tres').hidden=true;s.fase='vale';s.t0=t;s.cont.z();if(s.demo)s.ini=t;bip(880,.3);dica('Valendo!',900,1);gravar(s)}
+    if(n<=0){$('tres').hidden=true;s.fase='vale';s.t0=t;s.cont.z();if(s.demo)s.ini=t;bip(880,.3);voz.conta(0);dica('Valendo!',900,1);gravar(s)}
   }else if(s.fase==='vale'){
     const resta=Math.max(0,DUR-(t-s.t0)/1000);$('rel').textContent=Math.ceil(resta);$('tR').style.strokeDashoffset=VOLTA*(1-resta/DUR);
     if(md!=null&&ok){
@@ -208,8 +205,8 @@ function laco(t){
       if(md<s.menor){s.menor=md;R.pose=structuredClone(s.P);R.k=s.k;if(s.cheio){const f=R.foto||=document.createElement('canvas');f.width=v.videoWidth;f.height=v.videoHeight;const y=f.getContext('2d');y.translate(f.width,0);y.scale(-1,1);y.drawImage(v,0,0)}}
       const ys=[0,...s.ex.ve.at(-1)].map(i=>s.P[i]?.y).filter(y=>y!=null);if(ys.length>1)s.alt=Math.max(s.alt,Math.max(...ys)-Math.min(...ys));
       if(ev==='rep'){const n=s.cont.reps,bateu=n===alvo();s.tempos.push(Math.round((t-s.t0)/1000));$('cont').textContent=n;$('cont').classList.remove('p');void $('cont').offsetWidth;$('cont').classList.add('p');bip(bateu?1040:740);voz.acertou(n,bateu);painel(n);juiz(true,bateu?R.convite?`Passou ${D.de.nome}!`:'Nova marca!':'Valeu!');dica('')}
-      else if(ev){bip(190,.22);navigator.vibrate?.(180);voz.errou(ev);juiz(false,CURTO[ev]);dica(voz.ultima.replace(/^Não valeu[!.] /,''),2600);$('ruins').textContent=`${s.cont.meias} ${s.cont.meias>1?'não valeram':'não valeu'}`}
-    }else if(nv&&!ok){s.sumiu||=t;if(t-s.sumiu>700)dica('Volte para a imagem',800)}
+      else if(ev){bip(190,.22);navigator.vibrate?.(180);voz.errou(ev);juiz(false,CURTO[ev]);dica(voz.ultima.replace(/^Não valeu\. /,''),2600);$('ruins').textContent=`${s.cont.meias} ${s.cont.meias>1?'não valeram':'não valeu'}`}
+    }else if(nv&&!ok){s.sumiu||=t;if(t-s.sumiu>700){dica('Volte para a imagem',800);if(!(t-s.avisou<6000)){s.avisou=t;voz.volta()}}}
     document.querySelector('#am i').style.height=s.cont.prof*100+'%';$('am').classList.toggle('ok',s.cont.chegou);
     if(s.dicaAte&&t>s.dicaAte)dica('');
     if(s.g&&t-(s.rt||0)>38){s.rt=t;const y=recC.getContext('2d');
@@ -262,7 +259,7 @@ function resumo(x){const nm={curta:EXS[x.ex].falta.toLowerCase(),rapida:'faça m
 async function comenta(x,d,grava){
   const k=comenta.k=Symbol();$('ia').hidden=false;$('iaT').textContent='Analisando seus movimentos';$('iaQ').textContent='Seu treinador';let t='',ia=false;
   if(LIGADA&&!R.demo)try{const id=await grava;t=(await nuvem.ia({modo:'analise',exercicio:x.ex,convite:D.de.codigo,nome:D.nome||'',validas:x.n,invalidas:x.meias,segundos:x.seg,faltas:x.faltas,tempos:x.tempos,sessao:id||'',...d},14000)).fala;ia=!!t}catch(e){console.warn('ia',e.erro)}
-  await new Promise(r=>setTimeout(r,300));if(comenta.k!==k||atual!=='fim')return;$('iaT').textContent=t||=resumo(x);$('iaQ').textContent=ia?'Seu treinador de IA':'Seu treinador';voz.diz(t,2,1.05)}
+  await new Promise(r=>setTimeout(r,300));if(comenta.k!==k||atual!=='fim')return;$('iaT').textContent=t||=resumo(x);$('iaQ').textContent=ia?'Seu treinador de IA':'Seu treinador';voz.resultado(x.n,Object.entries(x.faltas).sort((a,b)=>b[1]-a[1])[0]?.[0])}
 /* ---------- entrada: quem convidou recebe o aviso no placar ---------- */
 $('fN').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim();if(!n)return;
   if(LIGADA)return comBotao($('bN'),'Criando sua conta',async()=>{
