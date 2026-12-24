@@ -114,7 +114,6 @@ nav button{display:grid;justify-items:center;gap:4px;padding:9px 2px 8px;border-
   <section class="aba" id="a-placar" hidden><div class="tt"><h1>Placar</h1><p class="mu">Melhor minuto de agachamentos</p></div><div class="card pl" id="pP"></div><button class="b" data-ex="agachamento"><svg class="i"><use href="#play"/></svg>Melhorar minha marca</button><p class="nota so-local">Amigos de exemplo, para mostrar a tela em uso.</p></section>
   <section class="aba" id="a-convites" hidden><div class="tt"><h1>Convites</h1><p class="mu" id="cS"></p></div><div class="cg" id="conv"></div><button class="b c" id="volta" hidden></button><p class="nota so-nuvem" hidden>Cada link vale para uma pessoa. Ela faz o desafio, cria a conta e aparece no seu placar.</p><p class="nota so-local">Neste protótipo, você passa o celular para o amigo. No app, cada convite será um link de WhatsApp, para uma pessoa, válido por 7 dias.</p></section>
   <section class="aba" id="a-perfil" hidden><div class="tt"><h1>Perfil</h1></div><div class="card ln"><span class="av" id="pA" style="width:64px;height:64px;font-size:24px"></span><div><h2 data-nome></h2><p class="mu p" id="pS"></p></div></div><div class="sg card"><h2 style="margin-bottom:14px" id="lgP">Seu personagem</h2><fieldset class="quem" aria-labelledby="lgP"></fieldset></div><button class="b c so-local" id="reset"><svg class="i"><use href="#rotate-ccw"/></svg>Recomeçar pelo convite</button><div class="so-nuvem" hidden style="display:grid;gap:8px"><button class="b c" id="sair">Sair</button><button class="lk" id="apaga" style="color:#8a2a12">Excluir minha conta</button><p class="er" id="mA" role="alert" hidden></p><p class="nota"><a href="privacidade.html" style="color:#046a50">Termos e privacidade</a></p></div><p class="nota so-local">Isso apaga os treinos guardados neste aparelho.</p></section>
-  <nav aria-label="Principal"></nav>
 </main>
 
 <style>
@@ -160,7 +159,8 @@ fieldset{border:0;margin:0;padding:5px;display:grid;grid-template-columns:1fr 1f
 </main>
 
 <style>
-#fim{padding-top:calc(22px + var(--st))}
+#fim{padding-top:calc(16px + var(--st))}.nb .fl{padding-bottom:calc(118px + var(--sb))}
+.vt{display:inline-flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;min-height:48px;padding:0 18px 0 13px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--li);font-weight:650;font-size:16px}
 .mid{position:relative;width:min(74%,290px);margin:auto;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px #10271e40}.mid canvas,.mid video{width:100%;height:100%;display:block;object-fit:cover}
 .vs{display:grid;gap:14px}.vs .ln .x{height:12px;border-radius:9px;background:var(--bg);overflow:hidden}.vs .x i{display:block;height:100%;border-radius:9px;background:#a9c6b6}.vs .eu .x i{background:var(--v)}.vs b{font-size:24px;font-weight:800;letter-spacing:-.04em;width:1.6em;text-align:right}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -168,6 +168,7 @@ fieldset{border:0;margin:0;padding:5px;display:grid;grid-template-columns:1fr 1f
 
 </style>
 <main id="fim" class="fl" hidden>
+  <button class="vt" id="fV"><svg class="i"><use href="#arrow-left"/></svg>Voltar</button>
   <div class="tt" style="text-align:center"><h1 id="fT"></h1><p class="mu" id="fO"></p></div>
   <div class="mid" id="mid"><canvas id="cart" width="1080" height="1920" role="img" aria-label="Imagem do resultado"></canvas><video id="vid" playsinline loop muted autoplay hidden></video></div>
   <div class="card ln" id="ia" style="align-items:flex-start" aria-live="polite" hidden><img src="icones/pwa-192.png" alt="" width="44" height="44" style="border-radius:50%"><div class="x"><h3 id="iaQ"></h3><p id="iaT"></p></div></div>
@@ -175,9 +176,11 @@ fieldset{border:0;margin:0;padding:5px;display:grid;grid-template-columns:1fr 1f
   <div style="display:grid;gap:10px"><button class="b" id="vaga"></button><div class="dois"><button class="b c" id="sV" disabled><svg class="i"><use href="#video"/></svg>Vídeo</button><button class="b c" id="sI"><svg class="i"><use href="#image"/></svg>Imagem</button></div><button class="lk" id="dnv">Fazer de novo</button><p id="sM" class="nota" role="status"></p></div>
 </main>
 <main id="entra" class="fl" hidden>
-  <div class="cap"></div>
+  <div class="cap"><button class="rd" id="nV" aria-label="Voltar"><svg class="i"><use href="#arrow-left"/></svg></button></div>
   <form id="fN" class="fo2" style="background:none;padding:0;margin:0;width:auto"><div class="tt"><h1>Sua vaga está liberada</h1><p class="mu">Crie a conta e ganhe três convites para desafiar quem quiser.</p></div><label for="nome">Primeiro nome<input class="cp" id="nome" maxlength="14" autocomplete="given-name" required></label><div class="so-nuvem" hidden style="display:grid;gap:16px"><label for="email">E-mail<input class="cp" id="email" type="email" autocomplete="email" inputmode="email"></label><label for="senha">Senha, com 8 caracteres ou mais<input class="cp" id="senha" type="password" autocomplete="new-password" minlength="8"></label><label class="ck" for="aceite"><input type="checkbox" id="aceite"><span>Tenho 18 anos ou mais e aceito os <a href="privacidade.html" target="_blank" rel="noopener">termos e a privacidade</a>.</span></label></div><p class="er" id="mN" role="alert" hidden></p><button class="b" id="bN">Entrar no Movva</button></form>
 </main>
+
+<nav aria-label="Principal" hidden></nav>
 
 <video id="cam" playsinline muted style="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none"></video>
 

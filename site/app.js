@@ -17,7 +17,21 @@ const guarda=()=>{try{localStorage.setItem(CH,JSON.stringify(D))}catch{}};
 const R={ex:'agachamento',reps:0,meias:0,demo:false,pose:null,foto:null,convite:false};
 
 let atual='';
-function ir(t){atual=t;for(const x of TELAS)$(x).hidden=x!==t;scrollTo(0,0);if(t==='convite'){$('direto').hidden=!(LIGADA&&D.de.nome==='Movva');$('cDe').textContent=D.de.nome;$('cA').textContent=inicial(D.de.nome);$('cN').textContent=D.de.n||60;$('cU').innerHTML=D.de.n?'agachamentos<br>em 60 segundos':'segundos. Quantos<br>agachamentos você faz?'}}
+const membro=()=>!!D.nome&&!R.convite,raiz=()=>atual==='porta'||atual==='convite'||(atual==='app'&&!$('a-inicio').hidden);
+/* a barra fica em toda tela do membro, menos durante o treino com a câmera */
+function barra(a){const v=atual==='app'||(membro()&&(atual==='prep'||atual==='fim'));const n=document.querySelector('nav');n.hidden=!v;document.body.classList.toggle('nb',v);n.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.aba===a))}
+/* um passo atrás: vale para os botões Voltar e para o voltar do celular */
+function volta(){
+  if(atual==='treino')return terminar();
+  voz.cala();
+  if(atual==='entra')return ir(R.ses?'fim':'convite');
+  if(atual==='login')return ir(D.de.codigo?'convite':'porta');
+  if(membro())return aba('inicio');
+  ir(D.de.codigo||!LIGADA?'convite':'porta');
+}
+const marcaVolta=()=>{if(LIGADA&&!raiz()&&!history.state?.dentro)try{history.pushState({dentro:1},'')}catch{}};
+addEventListener('popstate',()=>{if(LIGADA&&!raiz()){volta();marcaVolta()}});
+function ir(t){atual=t;for(const x of TELAS)$(x).hidden=x!==t;barra('treinos');scrollTo(0,0);if(t!=='app')marcaVolta();if(t==='convite'){$('direto').hidden=!(LIGADA&&D.de.nome==='Movva');$('cDe').textContent=D.de.nome;$('cA').textContent=inicial(D.de.nome);$('cN').textContent=D.de.n||60;$('cU').innerHTML=D.de.n?'agachamentos<br>em 60 segundos':'segundos. Quantos<br>agachamentos você faz?'}}
 
 /* ---------- convite: foto com a leitura do corpo ---------- */
 const foto=src=>{const i=new Image();i.src=src;return i},fStudio=foto('img/foto-studio.jpg'),parede=foto('img/parede.jpg'),logo=foto('img/logo-neg.png');
@@ -50,8 +64,8 @@ document.querySelector('nav').innerHTML=ABAS.map(([a,i,n])=>`<button data-aba="$
 const melhor=ex=>D.marcas?D.marcas[ex]||0:Math.max(0,...D.sess.filter(s=>s.ex===ex).map(s=>s.n));
 const ICO={agachamento:'',rosca:'biceps-flexed',desenvolvimento:'arrow-up-from-line'};
 function aba(a){
-  ir('app');for(const s of document.querySelectorAll('.aba'))s.hidden=s.id!=='a-'+a;
-  document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.aba===a));
+  R.convite=false;voz.cala();ir('app');for(const s of document.querySelectorAll('.aba'))s.hidden=s.id!=='a-'+a;
+  barra(a);marcaVolta();
   document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=D.nome);$('hA').textContent=$('pA').textContent=inicial(D.nome);
   const m=melhor('agachamento'),hoje=new Date(),seg=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-(hoje.getDay()+6)%7),sem=D.sess.filter(s=>s.t>=seg.getTime()),dias=new Set(sem.map(s=>new Date(s.t).toDateString()));
   const treinou=dias.has(hoje.toDateString());
@@ -95,7 +109,7 @@ async function traz(){const n=await nuvem.tudo();D={...novo(),...n,exemplo:false
 async function comBotao(b,txt,fn,msg){const o=b.textContent;b.disabled=true;b.textContent=txt;msg.hidden=true;try{await fn()}catch(e){console.warn(e);msg.textContent=erroDe(e);msg.hidden=false}finally{b.disabled=false;b.textContent=o}}
 $('fL').onsubmit=e=>{e.preventDefault();comBotao($('bL'),'Entrando',async()=>{await nuvem.entrar($('lE').value,$('lS').value);$('lS').value='';await traz();aba('inicio')},$('mL'))};
 $('fP').onsubmit=e=>{e.preventDefault();comBotao($('bP'),'Conferindo',()=>usaConvite($('pC').value.trim().split('c=').pop()),$('mP'))};
-$('pE').onclick=()=>ir('login');$('lV').onclick=()=>ir(D.de.codigo?'convite':'porta');
+$('pE').onclick=()=>ir('login');$('lV').onclick=volta;
 $('sair').onclick=async()=>{await nuvem.sair().catch(()=>{});D=novo();guarda();ir('porta')};
 $('apaga').onclick=()=>{const b=$('apaga');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo';setTimeout(()=>{delete b.dataset.ok;b.textContent='Excluir minha conta'},5000);return}comBotao(b,'Excluindo',async()=>{await nuvem.excluir();D=novo();guarda();ir('porta')},$('mA'))};
 async function usaConvite(c){const v=await nuvem.verConvite(c);if(v.estado!=='livre')throw{erro:v.estado==='usado'?'convite_usado':'convite_invalido'};D={...novo(),quem:D.quem,de:{nome:v.nome,n:v.marca||0,codigo:c.toUpperCase(),uso:null}};guarda();ir('convite')}
@@ -104,7 +118,7 @@ async function usaConvite(c){const v=await nuvem.verConvite(c);if(v.estado!=='li
 function abre(k){R.ex=k;const e=EXS[k];marca();falasIA(k);$('eN').textContent=e.nome;$('eG').textContent=R.convite?(D.de.n?`Faça mais de ${D.de.n} em 60 segundos e passe ${D.de.nome}.`:'Quantos você faz em 60 segundos?'):`${e.grupo}. Quantos você faz em 60 segundos?`;[$('eA').textContent,$('eB').textContent]=e.guia;$('aviso').hidden=true;ir('prep');treinadora()}
 document.querySelectorAll('.quem').forEach((f,k)=>{f.innerHTML=[['mulher','Mulher'],['homem','Homem']].map(([v,n])=>`<label for="q${k}${v}"><input type="radio" name="quem${k}" id="q${k}${v}" value="${v}"><img src="img/rosto-${v}.webp" alt="" width="44" height="44">${n}</label>`).join('');f.onchange=e=>{D.quem=e.target.value;guarda();if(LIGADA&&D.marcas)nuvem.personagem(D.quem).catch(()=>{});marca();treinadora()}});
 const marca=()=>document.querySelectorAll('.quem input').forEach(i=>i.checked=i.value===(D.quem||'mulher'));marca();
-$('pV').onclick=()=>R.convite?ir('convite'):aba('inicio');
+$('pV').onclick=$('fV').onclick=$('nV').onclick=volta;
 
 /* ---------- som ---------- */
 let som=true,ac=null;
@@ -221,7 +235,7 @@ async function terminar(){
   R.seg=R.seg;const ses={ex:R.ex,n,meias:s.cont.meias,seg:R.seg,faltas:s.cont.faltas,tempos:s.tempos};R.ses=ses;
   let grava=null;if(!cv&&(n||(LIGADA&&ses.meias))&&!(LIGADA&&R.demo)){D.sess.push({ex:R.ex,n,t:Date.now()});if(D.marcas)D.marcas[R.ex]=Math.max(antes,n);guarda();if(LIGADA)grava=nuvem.salvar(ses).then(id=>{traz().catch(()=>{});return id},e=>{console.warn(e);$('sM').textContent='O resultado não foi salvo: '+erroDe(e)})}
   comenta(ses,{rival:cv?D.de.nome:'',alvo:cv&&D.de.n?D.de.n+1:0,marca:cv?0:antes},grava);
-  ir('fim');$('fT').textContent=!n?'Nada contado desta vez':livre?'Desafio feito':cv?(n>rv?`Você passou ${quem}`:n===rv?`Empate com ${quem}`:`Quase. ${quem} fez ${rv}`):!antes?'Primeira marca feita':n>antes?'Nova marca pessoal':'Mais um na conta';
+  ir('fim');$('fT').textContent=R.demo&&LIGADA?'Demonstração concluída':!n?'Nada contado desta vez':livre?'Desafio feito':cv?(n>rv?`Você passou ${quem}`:n===rv?`Empate com ${quem}`:`Quase. ${quem} fez ${rv}`):!antes?'Primeira marca feita':n>antes?'Nova marca pessoal':'Mais um na conta';
   $('fO').textContent=(R.demo?'Demonstração, sem câmera. ':'')+(R.meias?`${R.meias} ${R.meias>1?'repetições não valeram':'repetição não valeu'}.`:n?'Todas valeram.':'Confira a posição e se o corpo aparece inteiro.');
   const mx=Math.max(n,rv,1);$('placar').hidden=!rv;$('placar').innerHTML=[['Você',n,'eu',cv?'V':inicial(D.nome)],[cv?quem:'Marca anterior',rv,'',cv?inicial(quem):'M']].map(([a,q,k,i])=>`<div class="ln ${k}"><span class="av" title="${esc(a)}">${esc(i)}</span><div class="x" role="img" aria-label="${esc(a)}: ${q}"><i style="width:${q/mx*100}%"></i></div><b>${q}</b></div>`).join('');
   $('vaga').hidden=!n||(LIGADA&&cv&&R.demo);if(LIGADA&&cv&&R.demo)$('fO').textContent='Isto foi só a demonstração. Ligue a câmera e faça o seu para liberar a vaga.';$('vaga').textContent=cv?'Liberar minha vaga':'Convidar um amigo';$('sM').textContent='';$('mid').hidden=!n;$('sI').parentElement.hidden=!n;$('sV').disabled=true;$('vid').hidden=true;$('cart').hidden=false;
@@ -248,7 +262,7 @@ function resumo(x){const nm={curta:EXS[x.ex].falta.toLowerCase(),rapida:'faça m
 async function comenta(x,d,grava){
   const k=comenta.k=Symbol();$('ia').hidden=false;$('iaT').textContent='Analisando seus movimentos';$('iaQ').textContent='Seu treinador';let t='',ia=false;
   if(LIGADA&&!R.demo)try{const id=await grava;t=(await nuvem.ia({modo:'analise',exercicio:x.ex,convite:D.de.codigo,nome:D.nome||'',validas:x.n,invalidas:x.meias,segundos:x.seg,faltas:x.faltas,tempos:x.tempos,sessao:id||'',...d},14000)).fala;ia=!!t}catch(e){console.warn('ia',e.erro)}
-  if(comenta.k!==k||atual!=='fim')return;$('iaT').textContent=t||=resumo(x);$('iaQ').textContent=ia?'Seu treinador de IA':'Seu treinador';voz.diz(t,2,1.05)}
+  await new Promise(r=>setTimeout(r,300));if(comenta.k!==k||atual!=='fim')return;$('iaT').textContent=t||=resumo(x);$('iaQ').textContent=ia?'Seu treinador de IA':'Seu treinador';voz.diz(t,2,1.05)}
 /* ---------- entrada: quem convidou recebe o aviso no placar ---------- */
 $('fN').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim();if(!n)return;
   if(LIGADA)return comBotao($('bN'),'Criando sua conta',async()=>{
