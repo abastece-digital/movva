@@ -17,7 +17,7 @@ const guarda=()=>{try{localStorage.setItem(CH,JSON.stringify(D))}catch{}};
 const R={ex:'agachamento',reps:0,meias:0,demo:false,pose:null,foto:null,convite:false};
 
 let atual='';
-function ir(t){atual=t;for(const x of TELAS)$(x).hidden=x!==t;scrollTo(0,0);if(t==='convite'){$('cDe').textContent=D.de.nome;$('cA').textContent=inicial(D.de.nome);$('cN').textContent=D.de.n||60;$('cU').innerHTML=D.de.n?'agachamentos<br>em 60 segundos':'segundos. Quantos<br>agachamentos você faz?'}}
+function ir(t){atual=t;for(const x of TELAS)$(x).hidden=x!==t;scrollTo(0,0);if(t==='convite'){$('direto').hidden=!(LIGADA&&D.de.nome==='Movva');$('cDe').textContent=D.de.nome;$('cA').textContent=inicial(D.de.nome);$('cN').textContent=D.de.n||60;$('cU').innerHTML=D.de.n?'agachamentos<br>em 60 segundos':'segundos. Quantos<br>agachamentos você faz?'}}
 
 /* ---------- convite: foto com a leitura do corpo ---------- */
 const foto=src=>{const i=new Image();i.src=src;return i},fStudio=foto('img/foto-studio.jpg'),parede=foto('img/parede.jpg'),logo=foto('img/logo-neg.png');
@@ -229,6 +229,8 @@ async function terminar(){
   if(s.g){s.g.state!=='inactive'&&s.g.stop();const b=await s.gravou;if(b&&n&&atual==='fim'){R.video=b;const v=$('vid');if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(b);$('sV').disabled=false}}
 }
 $('parar').onclick=()=>terminar();$('dnv').onclick=()=>abre(R.ex);
+/* convite da própria Movva (fundadores): cria a conta sem passar pelo desafio */
+$('direto').onclick=()=>{R.ses=null;$('nome').value='';ir('entra')};
 $('vaga').onclick=()=>R.convite?($('nome').value='',ir('entra')):aba('convites');
 const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
 async function salvar(b,nome){
