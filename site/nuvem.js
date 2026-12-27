@@ -12,7 +12,7 @@ async function funcao(nome,corpo,ms=25000){
 export const nuvem={
   async logado(){await cria();return!!(await sb.auth.getSession()).data.session},
   async verConvite(c){await cria();return certo(await sb.rpc('ver_convite',{p_codigo:c}))},
-  async entrar(email,senha){await cria();certo(await sb.auth.signInWithPassword({email:email.trim().toLowerCase(),password:senha}))},
+  async entrar(email,senha){const x=await funcao('entrar',{email,senha});certo(await sb.auth.setSession(x))},
   async cadastrar(d){await funcao('cadastro',{acao:'criar',...d});await nuvem.entrar(d.email,d.senha)},
   async sair(){await cria();await sb.auth.signOut({scope:'local'})},
   async excluir(){await funcao('cadastro',{acao:'excluir'});await sb.auth.signOut({scope:'local'}).catch(()=>{})},
